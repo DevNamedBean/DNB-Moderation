@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  dnb-bot:
+    build: .
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./discord.log:/app/discord.log
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
